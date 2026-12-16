@@ -1,33 +1,41 @@
 import dayjs from "dayjs";
-import type { Race } from "../api/types";
+import type { Race, Session } from "../api/types";
 
-/**
- * Combines a race's date and time into an ISO instant.
- *
- * The API reports times in UTC and usually includes the `Z` suffix, but it
- * isn't guaranteed — append it when missing so the value is never parsed as
- * local time (which would shift the countdown by the viewer's offset).
- */
-export const raceStartIso = (race: Race): string | undefined => {
-  if (!race.time) {
-    return undefined;
-  }
+export function raceStartIso(session: Session): string | undefined {
+  if (!session.time) return undefined;
+  return `${session.date}T${session.time.replace(/Z$/, "")}Z`;
+}
 
-  return race.time.endsWith("Z")
-    ? `${race.date}T${race.time}`
-    : `${race.date}T${race.time}Z`;
-};
+export function raceStartsAt(race: Race) {
+  const start = dayjs(raceStartIso(race) ?? race.date);
+  return start.isValid() ? start : null;
+}
 
-/** Race start instant, falling back to the date when no time is published. */
-export const raceStartsAt = (race: Race) => {
-  const iso = raceStartIso(race);
-  const parsed = iso ? dayjs(iso) : dayjs(race.date);
+// A date-only fixture stays on the calendar for its entire published day.
+export function raceCutoff(race: Race) {
+  const start = raceStartIso(race);
+  return start ? Date.parse(start) : Date.parse(race.date) + 86_400_000;
+}
 
-  return parsed.isValid() ? parsed : null;
-};
+export function sessionDate(session: Session) {
+  return new Date(raceStartIso(session) ?? session.date);
+}
 
-/** Races that haven't started yet, preserving schedule order. */
-export const filterUpcomingRaces = (
-  races: Race[],
-  from = dayjs(),
-): Race[] => races.filter((race) => raceStartsAt(race)?.isAfter(from) ?? false);
+export function dayLabel(session: Session, long = false, zone?: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: session.time ? zone : "UTC",
+    weekday: long ? "long" : "short",
+    day: "numeric",
+    month: long ? "long" : "short",
+    year: long ? "numeric" : undefined,
+  }).format(sessionDate(session));
+}
+
+export function timeLabel(session: Session, timeZone?: string) {
+  if (!session.time) return "TBA";
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone,
+  }).format(sessionDate(session));
+}

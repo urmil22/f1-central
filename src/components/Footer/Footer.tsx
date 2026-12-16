@@ -1,18 +1,14 @@
-import { Typography } from "antd";
-import './footer.css';
-
-const Footer = () => {
-
-  const { Text } = Typography;
-
+export default function Footer() {
   return (
-    <footer className="footer">
-      <Text className="footer-text" strong>Made with ❤️ by Urmil Bhavsar</Text>
-      <Text className="footer-text" underline>
-        This project/website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP AND GRAND PRIX.
-      </Text>
+    <footer className="site-footer">
+      <span>
+        Unofficial F1 project by Urmil Bhavsar · Data from{" "}
+        <a href="https://jolpi.ca/">Jolpica F1</a>
+      </span>
+      <span>
+        Circuits by{" "}
+        <a href="https://github.com/bacinger/f1-circuits">Tomislav Bacinger</a>
+      </span>
     </footer>
   );
-};
-
-export default Footer;
+}

@@ -1,34 +1,23 @@
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration } from "react-router";
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
+import { useFavoriteDriver } from "../hooks/useFavoriteDriver";
 
-const RootLayout = () => {
+export default function RootLayout() {
+  const favorite = useFavoriteDriver();
+
   return (
-    <div className="root-layout">
-      <div className="background-layers" aria-hidden="true">
-        <div className="background-gradient" />
-        <div className="background-glow background-glow--left" />
-        <div className="background-glow background-glow--right" />
-        <div className="background-pattern" />
-      </div>
-
-      <div className="layout-shell">
-        <header className="layout-header">
-          <Navbar />
-        </header>
-
-        <main className="layout-main">
-          <div className="layout-main__inner">
-            <Outlet />
-          </div>
+    <div id="f1-central">
+      <ScrollRestoration />
+      <header className="fc-head">
+        <Navbar />
+      </header>
+      <div className="fc-body">
+        <main>
+          <Outlet context={favorite} />
         </main>
-
-        <footer className="layout-footer">
-          <Footer />
-        </footer>
+        <Footer />
       </div>
     </div>
   );
-};
-
-export default RootLayout;
+}

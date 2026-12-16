@@ -1,0 +1,482 @@
+#f1-central {
+  --asphalt: #202022;
+  --line: #47474a;
+  --soft: #c2c2bd;
+  --paper: #edece3;
+  --signal: #ff5145;
+  --display:
+    "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  background: var(--asphalt);
+  color: var(--paper);
+  font:
+    14px/1.45 "Avenir Next",
+    Avenir,
+    system-ui,
+    sans-serif;
+}
+
+#f1-central * {
+  box-sizing: border-box;
+}
+
+#f1-central [hidden] {
+  display: none;
+}
+
+#f1-central .fc-head,
+#f1-central nav,
+#f1-central .fc-heading,
+#f1-central figcaptiosn,
+#f1-central footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#f1-central .fc-head {
+  padding: 6px 4%;
+  flex-wrap: wrap;
+}
+
+#f1-central .fc-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 25px var(--display);
+  letter-spacing: -0.025em;
+}
+
+#f1-central .fc-brand i {
+  width: 22px;
+  height: 18px;
+  transform: skew(-18deg);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 5px,
+    transparent 5px 8px
+  );
+}
+
+#f1-central nav {
+  gap: 14px;
+}
+
+#f1-central :is(button, nav a) {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--soft);
+  min-height: 44px;
+  padding: 7px 3px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#f1-central nav a[aria-current="page"] {
+  border-color: var(--signal);
+  color: var(--paper);
+}
+
+#f1-central :is(button, a):focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+#f1-central .fc-body {
+  padding: 0 3% 14px;
+}
+
+#f1-central .fc-poster {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  background: var(--signal);
+  color: #1c1b1c;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+#f1-central .fc-race-name {
+  padding: clamp(19px, 3.6vw, 40px);
+}
+
+#f1-central .fc-roundline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#f1-central .fc-roundline span {
+  width: 25px;
+  height: 2px;
+  background: currentColor;
+}
+
+#f1-central .fc-race-name h1 {
+  margin: 15px 0 10px;
+  color: inherit;
+  overflow-wrap: break-word;
+  font: 700 clamp(53px, 8.8vw, 102px) / 0.88 var(--display);
+  letter-spacing: -0.035em;
+}
+
+#f1-central .fc-race-name p {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+}
+
+#f1-central .fc-drawing {
+  margin: 0;
+  padding: 22px 7% 16px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--asphalt);
+  background-color: var(--paper);
+  background-image: radial-gradient(#aca89c 0.65px, transparent 0.95px);
+  background-size: 9px 9px;
+  clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+#f1-central .fc-drawing .circuit-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#f1-central figcaption {
+  margin: 12px 0 0;
+  padding: 5px 7px;
+  background: var(--paper);
+  color: var(--asphalt);
+  font-size: 13px;
+}
+
+#f1-central .fc-times {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px clamp(12px, 2.8vw, 32px);
+  padding: 12px 3.6%;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+#f1-central .fc-times span {
+  font-weight: 650;
+}
+
+#f1-central .fc-times strong {
+  font: 700 23px var(--display);
+}
+
+#f1-central .fc-times small {
+  font:
+    500 12px "Avenir Next",
+    system-ui,
+    sans-serif;
+  color: var(--soft);
+}
+
+#f1-central .fc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 4%;
+  margin: 24px 0;
+}
+
+#f1-central :is(h2, .section-title) {
+  color: var(--paper);
+  margin: 0;
+  font: 700 clamp(24px, 3.6vw, 37px) / 1 var(--display);
+  letter-spacing: -0.025em;
+}
+
+#f1-central .fc-heading {
+  margin-bottom: 13px;
+  align-items: baseline;
+}
+
+#f1-central .fc-round,
+#f1-central footer {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+#f1-central .fc-round {
+  white-space: nowrap;
+}
+
+#f1-central table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#f1-central table :is(td, th) {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 5px;
+}
+
+#f1-central table th {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+#f1-central table :is(td, th):nth-child(-n + 2) {
+  text-align: left;
+}
+
+#f1-central table td:first-child {
+  width: 10%;
+  font: 700 23px var(--display);
+}
+
+#f1-central table td:nth-child(2) > div {
+  border-left: 3px solid;
+  padding-left: 9px;
+  font-weight: 650;
+}
+
+#f1-central .fc-driver-cell {
+  padding-block: 10px;
+}
+
+#f1-central .driver-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+}
+
+#f1-central .favorite-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  font:
+    24px/1 system-ui,
+    sans-serif;
+}
+
+#f1-central .favorite-toggle[aria-pressed="true"],
+#f1-central table .favorite-label {
+  color: #ff978b;
+}
+
+#f1-central .fc-driver-name {
+  display: block;
+  color: #fff;
+  font:
+    650 clamp(18px, 2vw, 20px) / 1.28 system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#f1-central .fc-driver-name + small {
+  margin-top: 3px;
+}
+
+#f1-central table small {
+  display: block;
+  color: var(--soft);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+#f1-central table td:last-child {
+  font-weight: 700;
+}
+
+#f1-central tbody tr:first-child {
+  background: #313134;
+}
+
+#f1-central aside section {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+#f1-central aside h3 {
+  margin: 0 0 5px;
+  color: var(--soft);
+  font: inherit;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+#f1-central aside p {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+  color: var(--paper);
+}
+
+#f1-central aside time {
+  font-variant-numeric: tabular-nums;
+}
+
+#f1-central aside .fc-raceline {
+  font-weight: 700;
+  color: #ff978b;
+}
+
+#f1-central footer {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+#f1-central footer a {
+  color: inherit;
+}
+
+@media (max-width: 620px) {
+  #f1-central .fc-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  #f1-central .fc-race-name {
+    padding: 18px;
+  }
+
+  #f1-central .fc-drawing {
+    padding: 10px 5% 10px 11%;
+  }
+
+  #f1-central figcaption {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+}
+
+@media (max-width: 460px) {
+  #f1-central .fc-head {
+    display: block;
+    padding-top: 10px;
+  }
+
+  #f1-central nav {
+    justify-content: flex-start;
+  }
+
+  #f1-central .fc-poster {
+    grid-template-columns: 1fr;
+  }
+
+  #f1-central .fc-race-name h1 {
+    font-size: 60px;
+  }
+
+  #f1-central .fc-drawing {
+    clip-path: none;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.5fr 1fr;
+    padding: 8px 14px;
+  }
+
+  #f1-central figcaption {
+    flex-direction: column;
+    align-items: start;
+    margin: 0;
+  }
+}
+
+#f1-central {
+  max-width: 1280px;
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+#f1-central nav a,
+#f1-central .fc-brand {
+  text-decoration: none;
+}
+
+#f1-central nav a {
+  display: inline-flex;
+  align-items: center;
+}
+
+#f1-central .fc-brand {
+  color: var(--paper);
+}
+
+#f1-central main > .fc-classification {
+  margin: 24px 0;
+}
+
+#f1-central .fc-times .countdown {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#f1-central .standings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+#f1-central .standings-actions a {
+  margin-right: auto;
+  color: var(--paper);
+}
+
+#f1-central button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#f1-central button:enabled:hover,
+#f1-central nav a:hover {
+  color: white;
+  border-bottom-color: var(--signal);
+}
+
+#f1-central .remaining-races {
+  margin: 12px 0 20px;
+}
+
+#f1-central summary {
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#f1-central .remaining-races ul {
+  padding: 0;
+  list-style: none;
+}
+
+#f1-central .remaining-races li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+
+@media (max-width: 460px) {
+  #f1-central .fc-times .countdown {
+    margin-left: 0;
+  }
+
+  #f1-central .fc-heading {
+    flex-wrap: wrap;
+    gap: 3px 12px;
+  }
+}
