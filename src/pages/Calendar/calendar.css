@@ -1,0 +1,231 @@
+#f1-central .calendar-page,
+#f1-central .round-page {
+  margin: 16px 0 28px;
+}
+
+#f1-central main a {
+  color: var(--paper);
+  text-underline-offset: 0.22em;
+}
+
+#f1-central .calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px 0;
+  border-top: 4px solid var(--signal);
+}
+
+#f1-central .calendar-heading h1 {
+  font-size: clamp(40px, 6vw, 72px);
+}
+
+#f1-central .calendar-heading > span {
+  color: var(--soft);
+}
+
+#f1-central .calendar-month {
+  display: grid;
+  grid-template-columns: minmax(100px, 18%) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+#f1-central .calendar-month h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin-top: 8px;
+}
+
+#f1-central .calendar-month ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#f1-central .calendar-month li + li {
+  border-top: 1px solid var(--line);
+}
+
+#f1-central .calendar-race {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50px minmax(0, 1fr) 72px minmax(100px, auto);
+  gap: 16px;
+  padding: 12px 8px;
+  text-decoration: none;
+}
+
+#f1-central .calendar-race:hover,
+#f1-central .calendar-race:focus-visible {
+  background: #313134;
+}
+
+#f1-central .calendar-race:hover .race-summary strong {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.18em;
+}
+
+#f1-central .calendar-race small {
+  display: block;
+  color: var(--soft);
+  font:
+    400 13px/1.4 system-ui,
+    sans-serif;
+}
+
+#f1-central .calendar-race .round-number {
+  font: 700 29px/1.1 var(--display);
+  color: var(--soft);
+}
+
+#f1-central .race-summary strong {
+  display: block;
+  font: 700 clamp(20px, 3vw, 28px) / 1.1 var(--display);
+}
+
+#f1-central .calendar-race .circuit-map {
+  width: 72px;
+  height: 40px;
+  color: #dfdfdd;
+  opacity: 0.85;
+}
+
+#f1-central .calendar-time {
+  grid-column: -2/-1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#f1-central .calendar-time em {
+  font-style: normal;
+  color: #ff978b;
+}
+
+#f1-central .race-links {
+  display: flex;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 9px 0;
+}
+
+#f1-central .race-links a,
+#f1-central .back-calendar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+#f1-central .back-calendar {
+  margin-bottom: 8px;
+}
+
+#f1-central .podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+#f1-central .podium > div {
+  background: #303033;
+  border-top: 3px solid;
+  padding: 10px 12px;
+}
+
+#f1-central .podium span {
+  display: block;
+  font: 700 25px var(--display);
+  color: var(--soft);
+}
+
+#f1-central .podium strong {
+  display: block;
+  color: white;
+  font:
+    650 18px/1.25 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#f1-central .podium small {
+  color: var(--soft);
+}
+
+#f1-central .result-table .mobile-status {
+  display: none;
+}
+
+#f1-central .result-table td.status-col {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#f1-central .weekend-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  #f1-central .weekend-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #f1-central .calendar-race {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  #f1-central .calendar-race .circuit-map {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  #f1-central .calendar-month {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  #f1-central .calendar-race {
+    gap: 10px;
+    padding-inline: 0;
+  }
+
+  #f1-central .calendar-time {
+    max-width: 88px;
+  }
+
+  #f1-central .podium {
+    grid-template-columns: 1fr;
+  }
+
+  #f1-central .podium > div {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0 5px;
+    border-top: 0;
+    border-left: 3px solid;
+    border-left-color: inherit;
+  }
+
+  #f1-central .podium span {
+    grid-row: span 2;
+  }
+
+  #f1-central .result-table .status-col {
+    display: none;
+  }
+
+  #f1-central .result-table .mobile-status {
+    display: block;
+    color: var(--paper);
+  }
+
+  #f1-central nav {
+    gap: clamp(5px, 2.5vw, 12px);
+    flex-wrap: wrap;
+  }
+}

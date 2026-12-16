@@ -1,16 +1,17 @@
-/** Accent colour used when a constructor has no entry in F1_TEAM_COLORS. */
 export const DEFAULT_TEAM_COLOR = "#999999";
 
 export const F1_TEAM_COLORS: Record<string, string> = {
-    red_bull: "#1E41FF",
-    mercedes: "#6CD3BF",
-    ferrari: "#DC0000",
-    mclaren: "#FF8000",
-    aston_martin: "#006F62",
-    alpine: "#2293D1",
-    williams: "#37BEDD",
-    rb: "#6692FF",
-    kick_sauber: "#52E252",
-    haas: "#B6BABD",
-    sauber: "#52E252"
+  mercedes: "#6cd3bf",
+  red_bull: "#6287ff",
+  ferrari: "#f05252",
+  mclaren: "#ff8000",
+  rb: "#829cff",
+  alpine: "#e78bc0",
+  williams: "#37bedd",
+  aston_martin: "#3eac91",
+  audi: "#df414b",
+  cadillac: "#dbc5a3",
+  haas: "#b6babd",
+  kick_sauber: "#52e252",
+  sauber: "#52e252",
 };

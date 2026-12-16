@@ -1,0 +1,123 @@
+#f1-central .progression-page {
+  margin: 16px 0 28px;
+}
+
+#f1-central .season-picker label,
+#f1-central .compare-controls label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+#f1-central .compare-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 12px 0 20px;
+}
+
+#f1-central :is(.season-picker, .compare-controls) select {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  background: #303033;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+#f1-central .compare-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+}
+
+#f1-central .gap-figure {
+  margin: 0 0 30px;
+  padding: 16px;
+  background: #29292b;
+}
+
+#f1-central .gap-figure figcaption {
+  display: grid;
+  padding: 0;
+  margin: 0 0 10px;
+  gap: 4px;
+  justify-content: start;
+  color: var(--paper);
+  background: transparent;
+}
+
+#f1-central .gap-figure figcaption strong {
+  font: 700 28px/1.2 var(--display);
+}
+
+#f1-central .gap-figure figcaption small {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#f1-central .gap-figure text {
+  font:
+    12px system-ui,
+    sans-serif;
+  fill: var(--soft);
+}
+
+#f1-central .zero-line {
+  stroke: var(--soft);
+}
+
+#f1-central .grid-line {
+  stroke: var(--line);
+}
+
+#f1-central .gap-figure a:focus-visible circle,
+#f1-central .gap-figure a:hover circle {
+  stroke: var(--signal);
+  stroke-width: 3px;
+}
+
+#f1-central .points-rounds {
+  margin-top: 12px;
+  table-layout: fixed;
+}
+
+#f1-central .points-rounds :is(th, td) {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+#f1-central .points-rounds :is(th, td):first-child {
+  width: 43%;
+  text-align: left;
+  font: inherit;
+}
+
+#f1-central .points-rounds :is(th, td):nth-child(2) {
+  text-align: right;
+}
+
+#f1-central .gap-note {
+  color: var(--soft);
+}
+
+@media (max-width: 480px) {
+  #f1-central .compare-controls {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #f1-central .gap-figure {
+    padding: 10px;
+  }
+
+  #f1-central .points-rounds :is(th, td):first-child {
+    width: 36%;
+  }
+
+}

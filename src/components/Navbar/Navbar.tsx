@@ -1,34 +1,20 @@
 import { NavLink } from "react-router";
-import "./navbar.css";
 
-const Navbar = () => {
-  const links = [
-    { to: "/", label: "Home" },
-    { to: "/drivers", label: "Drivers" },
-    { to: "/constructors", label: "Constructors" },
-    // { to: "/circuits", label: "Circuits" },
-  ];
-
+export default function Navbar() {
   return (
-    <nav className="navbar">
-      <div className="logo">
-        🏁 <NavLink to="/">F1 Central</NavLink>
-      </div>
-
-      <ul className="nav-links">
-        {links.map((link) => (
-          <li key={link.to}>
-            <NavLink
-              to={link.to}
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              {link.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <>
+      <NavLink to="/" aria-label="F1 Central home" className="fc-brand">
+        <i aria-hidden="true" />
+        F1 Central
+      </NavLink>
+      <nav aria-label="Main navigation">
+        <NavLink to="/" end>
+          Home
+        </NavLink>
+        <NavLink to="/calendar">Calendar</NavLink>
+        <NavLink to="/drivers">Drivers</NavLink>
+        <NavLink to="/constructors">Constructors</NavLink>
+      </nav>
+    </>
   );
-};
-
-export default Navbar;
+}
